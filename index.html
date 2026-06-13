@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <h2 class="sr-only">Gerador de currículo com formulário, seleção de modelos e pré-visualização em tempo real.</h2>
+
+    <div class="app">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="ti ti-file-cv" style="font-size:18px;color:#7F77DD" aria-hidden="true"></i>
+                <h2>Criador de CV</h2>
+            </div>
+            <div class="step-tabs">
+                <div class="step-tab active" onclick="switchTab('modelo')">Modelo</div>
+                <div class="step-tab" onclick="switchTab('secoes')">Seções</div>
+                <div class="step-tab" onclick="switchTab('dados')">Dados</div>
+            </div>
+
+            <div id="tab-modelo" class="tab-content active">
+                <p class="section-label">Escolha um modelo</p>
+                <div class="template-grid">
+                    <div class="template-card selected" onclick="selectTemplate('classico')">
+                        <div class="template-preview" style="background:#f5f5f5">
+                            <div style="width:30%;background:#2C2C2A;height:100%"></div>
+                            <div style="flex:1;padding:4px 3px;display:flex;flex-direction:column;gap:2px">
+                                <div style="height:5px;background:#888;border-radius:2px;width:70%"></div>
+                                <div style="height:3px;background:#ccc;border-radius:2px;width:50%"></div>
+                                <div style="height:3px;background:#ccc;border-radius:2px;width:80%"></div>
+                                <div style="height:3px;background:#ccc;border-radius:2px;width:60%"></div>
+                            </div>
+                        </div>
+                        <div class="t-name">Clássico</div>
+                        <div class="t-desc">Sidebar escuro</div>
+                    </div>
+                    <div class="template-card" onclick="selectTemplate('moderno')">
+                        <div class="template-preview" style="background:#f0f4ff;flex-direction:column;padding:4px">
+                            <div style="height:14px;background:#185FA5;border-radius:2px;margin-bottom:3px"></div>
+                            <div style="display:flex;gap:2px;flex:1">
+                                <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+                                    <div style="height:3px;background:#aaa;border-radius:2px"></div>
+                                    <div style="height:3px;background:#aaa;border-radius:2px;width:70%"></div>
+                                </div>
+                                <div style="width:35%;display:flex;flex-direction:column;gap:2px">
+                                    <div style="height:3px;background:#B5D4F4;border-radius:2px"></div>
+                                    <div style="height:3px;background:#B5D4F4;border-radius:2px"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="t-name">Moderno</div>
+                        <div class="t-desc">Header azul</div>
+                    </div>
+                    <div class="template-card" onclick="selectTemplate('minimalista')">
+                        <div class="template-preview"
+                            style="background:#fff;border:0.5px solid #eee;flex-direction:column;padding:5px;gap:3px">
+                            <div style="height:6px;background:#333;width:50%;border-radius:1px"></div>
+                            <div style="height:2px;background:#aaa;width:100%;border-radius:1px"></div>
+                            <div style="height:3px;background:#eee;width:80%;border-radius:1px"></div>
+                            <div style="height:3px;background:#eee;width:60%;border-radius:1px"></div>
+                            <div style="height:3px;background:#eee;width:75%;border-radius:1px"></div>
+                        </div>
+                        <div class="t-name">Minimalista</div>
+                        <div class="t-desc">Clean & simples</div>
+                    </div>
+                    <div class="template-card" onclick="selectTemplate('criativo')">
+                        <div class="template-preview"
+                            style="background:#f5f0ff;flex-direction:column;padding:4px;gap:2px">
+                            <div
+                                style="height:10px;background:linear-gradient(90deg,#7F77DD,#D4537E);border-radius:2px">
+                            </div>
+                            <div style="display:flex;gap:3px;flex:1">
+                                <div style="width:28%;background:#EEEDFE;border-radius:2px"></div>
+                                <div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:2px 0">
+                                    <div style="height:3px;background:#AFA9EC;border-radius:2px;width:90%"></div>
+                                    <div style="height:3px;background:#AFA9EC;border-radius:2px;width:60%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="t-name">Criativo</div>
+                        <div class="t-desc">Gradiente roxo</div>
+                    </div>
+                </div>
+
+                <p class="section-label" style="margin-top:16px">Cor de destaque</p>
+                <div class="color-dots">
+                    <div class="color-dot selected" style="background:#7F77DD"
+                        onclick="selectColor('#7F77DD','#EEEDFE')"></div>
+                    <div class="color-dot" style="background:#185FA5" onclick="selectColor('#185FA5','#E6F1FB')"></div>
+                    <div class="color-dot" style="background:#0F6E56" onclick="selectColor('#0F6E56','#E1F5EE')"></div>
+                    <div class="color-dot" style="background:#D85A30" onclick="selectColor('#D85A30','#FAECE7')"></div>
+                    <div class="color-dot" style="background:#993556" onclick="selectColor('#993556','#FBEAF0')"></div>
+                    <div class="color-dot" style="background:#2C2C2A" onclick="selectColor('#2C2C2A','#F1EFE8')"></div>
+                </div>
+
+                <button class="gen-btn" onclick="switchTab('secoes')">Próximo: Seções →</button>
+            </div>
+
+            <div id="tab-secoes" class="tab-content">
+                <p class="section-label">Ative as seções do seu CV</p>
+                <div class="section-toggle" onclick="toggleSection('pessoal')">
+                    <span><i class="ti ti-user" aria-hidden="true" style="margin-right:6px;font-size:14px"></i>Dados
+                        pessoais</span>
+                    <div class="toggle-sw on" id="sw-pessoal"></div>
+                </div>
+                <div class="section-toggle" onclick="toggleSection('resumo')">
+                    <span><i class="ti ti-align-left" aria-hidden="true"
+                            style="margin-right:6px;font-size:14px"></i>Resumo
+                        profissional</span>
+                    <div class="toggle-sw on" id="sw-resumo"></div>
+                </div>
+                <div class="section-toggle" onclick="toggleSection('experiencia')">
+                    <span><i class="ti ti-briefcase" aria-hidden="true"
+                            style="margin-right:6px;font-size:14px"></i>Experiência
+                        profissional</span>
+                    <div class="toggle-sw on" id="sw-experiencia"></div>
+                </div>
+                <div class="section-toggle" onclick="toggleSection('formacao')">
+                    <span><i class="ti ti-school" aria-hidden="true"
+                            style="margin-right:6px;font-size:14px"></i>Formação
+                        académica</span>
+                    <div class="toggle-sw on" id="sw-formacao"></div>
+                </div>
+                <div class="section-toggle" onclick="toggleSection('habilidades')">
+                    <span><i class="ti ti-tools" aria-hidden="true"
+                            style="margin-right:6px;font-size:14px"></i>Habilidades</span>
+                    <div class="toggle-sw on" id="sw-habilidades"></div>
+                </div>
+                <div class="section-toggle" onclick="toggleSection('idiomas')">
+                    <span><i class="ti ti-language" aria-hidden="true"
+                            style="margin-right:6px;font-size:14px"></i>Idiomas</span>
+                    <div class="toggle-sw" id="sw-idiomas"></div>
+                </div>
+                <div class="section-toggle" onclick="toggleSection('certificados')">
+                    <span><i class="ti ti-certificate" aria-hidden="true"
+                            style="margin-right:6px;font-size:14px"></i>Certificados</span>
+                    <div class="toggle-sw" id="sw-certificados"></div>
+                </div>
+                <div class="section-toggle" onclick="toggleSection('projetos')">
+                    <span><i class="ti ti-rocket" aria-hidden="true"
+                            style="margin-right:6px;font-size:14px"></i>Projetos</span>
+                    <div class="toggle-sw" id="sw-projetos"></div>
+                </div>
+                <button class="gen-btn" onclick="switchTab('dados')">Próximo: Preencher dados →</button>
+            </div>
+
+            <div id="tab-dados" class="tab-content">
+                <div id="form-pessoal">
+                    <p class="section-label"><i class="ti ti-user" aria-hidden="true"></i> Dados pessoais</p>
+                    <div class="field-group"><label>Nome completo</label><input id="nome" placeholder="Ex: Maria Silva"
+                            oninput="renderCV()"></div>
+                    <div class="field-group"><label>Cargo / Título</label><input id="cargo"
+                            placeholder="Ex: Engenheira de Software" oninput="renderCV()"></div>
+                    <div class="field-group"><label>Email</label><input id="email" placeholder="maria@email.com"
+                            oninput="renderCV()"></div>
+                    <div class="field-group"><label>Telefone</label><input id="telefone" placeholder="+244 900 000 000"
+                            oninput="renderCV()"></div>
+                    <div class="field-group"><label>Localização</label><input id="local" placeholder="Luanda, Angola"
+                            oninput="renderCV()"></div>
+                    <div class="field-group"><label>LinkedIn / Portfolio</label><input id="linkedin"
+                            placeholder="linkedin.com/in/maria" oninput="renderCV()"></div>
+                </div>
+                <div id="form-resumo" style="margin-top:12px">
+                    <p class="section-label"><i class="ti ti-align-left" aria-hidden="true"></i> Resumo profissional</p>
+                    <div class="field-group"><textarea id="resumo"
+                            placeholder="Breve descrição sobre você, objetivos e principais competências..."
+                            oninput="renderCV()"></textarea></div>
+                </div>
+                <div id="form-experiencia" style="margin-top:12px">
+                    <p class="section-label"><i class="ti ti-briefcase" aria-hidden="true"></i> Experiência profissional
+                    </p>
+                    <div id="exp-list"></div>
+                    <div class="add-btn" onclick="addExp()"><i class="ti ti-plus" aria-hidden="true"></i> Adicionar
+                        experiência
+                    </div>
+                </div>
+                <div id="form-formacao" style="margin-top:12px">
+                    <p class="section-label"><i class="ti ti-school" aria-hidden="true"></i> Formação académica</p>
+                    <div id="edu-list"></div>
+                    <div class="add-btn" onclick="addEdu()"><i class="ti ti-plus" aria-hidden="true"></i> Adicionar
+                        formação</div>
+                </div>
+                <div id="form-habilidades" style="margin-top:12px">
+                    <p class="section-label"><i class="ti ti-tools" aria-hidden="true"></i> Habilidades</p>
+                    <div class="field-group"><input id="skills"
+                            placeholder="Ex: JavaScript, Python, Gestão de projetos, Liderança" oninput="renderCV()">
+                    </div>
+                </div>
+                <div id="form-idiomas" style="margin-top:12px;display:none">
+                    <p class="section-label"><i class="ti ti-language" aria-hidden="true"></i> Idiomas</p>
+                    <div class="field-group"><input id="idiomas"
+                            placeholder="Ex: Português (nativo), Inglês (avançado), Francês (básico)"
+                            oninput="renderCV()"></div>
+                </div>
+                <div id="form-certificados" style="margin-top:12px;display:none">
+                    <p class="section-label"><i class="ti ti-certificate" aria-hidden="true"></i> Certificados</p>
+                    <div id="cert-list"></div>
+                    <div class="add-btn" onclick="addCert()"><i class="ti ti-plus" aria-hidden="true"></i> Adicionar
+                        certificado
+                    </div>
+                </div>
+                <div id="form-projetos" style="margin-top:12px;display:none">
+                    <p class="section-label"><i class="ti ti-rocket" aria-hidden="true"></i> Projetos</p>
+                    <div id="proj-list"></div>
+                    <div class="add-btn" onclick="addProj()"><i class="ti ti-plus" aria-hidden="true"></i> Adicionar
+                        projeto</div>
+                </div>
+                <button class="gen-btn"
+                    onclick="renderCV();alert('CV gerado! Use Ctrl+P ou o botão de impressão do navegador para exportar como PDF.')">
+                    <i class="ti ti-download" aria-hidden="true"></i> Exportar CV (PDF)
+                </button>
+            </div>
+        </div>
+
+        <div class="preview-panel">
+            <p class="preview-label"><i class="ti ti-eye" aria-hidden="true"></i> Pré-visualização em tempo real</p>
+            <div id="cv-output" class="cv-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="js/sections.js"></script>
+</body>
+
+</html>

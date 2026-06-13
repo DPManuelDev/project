@@ -1,0 +1,12 @@
+{
+  "name": "cv_genrator",
+  "version": "1.0.0",
+  "description": "Dinamic and quicker cv genarator",
+  "license": "ISC",
+  "author": "domingos manuel",
+  "type": "module",
+  "main": "./index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
